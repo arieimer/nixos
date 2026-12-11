@@ -28,9 +28,9 @@ in {
     };
   };
   config = {
-    services.scx = {
+    services.scx-loader = {
       enable = cfg.scx.enable;
-      scheduler = cfg.scx.scheduler;
+      config.default_sched = cfg.scx.scheduler;
     };
     boot = {
       kernelPackages = kernelType;

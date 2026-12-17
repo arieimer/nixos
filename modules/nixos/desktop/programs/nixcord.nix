@@ -14,7 +14,7 @@ in {
   config = mkIf cfg.enable {
     cfg.preservation.homeDirectories = [".config/vesktop"];
     programs.nixcord = {
-      discord.enable = false;
+      discord.electron.enable = false;
       enable = true;
       user = config.cfg.user.username;
       vesktop = {
@@ -34,7 +34,6 @@ in {
           messageLogger.enable = true;
           noF1.enable = true;
           typingIndicator.enable = true;
-          youtubeAdblock.enable = true;
           mentionAvatars.enable = true;
           volumeBooster.enable = true;
         };

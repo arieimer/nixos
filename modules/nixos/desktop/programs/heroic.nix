@@ -11,6 +11,7 @@ in {
   config = mkIf cfg.enable {
     cfg.preservation.homeDirectories = [
       ".config/heroic"
+      ".local/share/umu"
       "Games"
     ];
     hj = {

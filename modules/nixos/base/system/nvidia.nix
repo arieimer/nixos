@@ -9,7 +9,7 @@
 in {
   options.cfg.system.nvidia.enable = mkEnableOption "nvidia";
   config = mkIf cfg.enable {
-    hj.packages = [pkgs.nvtopPackages.nvidia];
+    hj.packages = [pkgs.nvtop];
     services.xserver.videoDrivers = ["nvidia"];
     hardware = {
       graphics = {

@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -11,6 +10,6 @@ in {
   options.cfg.programs.codex.enable = mkEnableOption "Codex CLI";
 
   config = mkIf cfg.enable {
-    hj.packages = [inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex];
+    hj.packages = [pkgs.codex];
   };
 }

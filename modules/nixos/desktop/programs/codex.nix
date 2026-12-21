@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -12,6 +11,9 @@ in {
 
   config = mkIf cfg.enable {
     cfg.preservation.homeDirectories = [".codex"];
-    hj.packages = [inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex];
+    hj.packages = [
+      pkgs.codex
+      pkgs.chatgpt
+    ];
   };
 }

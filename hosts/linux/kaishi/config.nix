@@ -30,6 +30,7 @@
     programs = {
       ghostty.enable = true;
       codex.enable = true;
+      kopuz.enable = true;
       helium.enable = true;
       jdownloader2.enable = true;
       cider.enable = true;

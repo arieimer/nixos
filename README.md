@@ -12,11 +12,12 @@ My personal NixOS and nix-darwin configuration built against unstable with
 ├── hosts/
 │   ├── darwin/
 │   │   └── saitama
-│   └── linux/
-│       ├── iso
-│       ├── kaishi
-│       ├── katei
-│       └── aomori
+│   ├── linux/
+│   │   ├── iso
+│   │   ├── kaishi
+│   │   └── aomori
+│   └── retired/
+│       └── katei
 │
 ├── modules/
 │   ├── darwin/

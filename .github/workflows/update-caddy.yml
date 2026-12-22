@@ -1,0 +1,47 @@
+name: Update Caddy hash
+
+on:
+  schedule:
+    - cron: "0 9 * * 5"
+      timezone: America/Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-caddy-hash
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: cachix/install-nix-action@v32
+      - name: Check the pinned Caddy source and verify any replacement
+        shell: bash
+        run: |
+          module=modules/nixos/server/system/caddy.nix
+          package=.#nixosConfigurations.aomori.config.services.caddy.package
+          log=$(mktemp)
+          if nix build --no-link --no-update-lock-file "$package.src" 2>"$log"; then
+            echo "Caddy source hash is current."
+            exit 0
+          fi
+
+          cat "$log" >&2
+          # Only rewrite the pin for a mismatch in Caddy's vendored source.
+          hash=$(sed -nE '/hash mismatch in fixed-output derivation .*\/[^/]+-caddy-src-with-plugins-/,+2s/^[[:space:]]*got:[[:space:]]*//p' "$log")
+          [[ $hash =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]] || exit 1
+          sed -i -E "s|^( +hash = )\"sha256-[^\"]+\";|\\1\"$hash\";|" "$module"
+          git diff --quiet -- "$module" && exit 1
+          nix build --no-link --no-update-lock-file "$package"
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/caddy-hash
+          title: "caddy: refresh plugin source hash"
+          commit-message: "caddy: refresh plugin source hash"
+          body: Built Aomori's Caddy package with the updated source hash.
+          add-paths: modules/nixos/server/system/caddy.nix

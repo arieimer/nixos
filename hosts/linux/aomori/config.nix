@@ -13,6 +13,7 @@
       amd.enable = true;
     };
     programs = {
+      rex.enable = true;
       minecraft.enable = true;
       convertX.enable = true;
       radicale.enable = true;
